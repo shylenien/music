@@ -1,0 +1,11 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Bỏ comment dòng dưới nếu bạn tách các file MP3 lên GitHub Releases để repo nhẹ hơn:
+# assets/audio/

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Trình phát nhạc trực tuyến của Hung Pham với giao diện hiện đại, hỗ trợ Dark Mode, danh sách yêu thích và phím tắt."
+    />
+    <meta name="theme-color" content="#ec1f55" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Hung Pham's Music Website</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="icon" href="./assets/img/ui/favicon.svg" type="image/svg+xml" />
+  </head>
+
+  <body>
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+    <div class="player">
+      <!-- Dashboard -->
+      <div class="dashboard">
+        <div class="top-bar">
+          <span class="brand-badge">
+            <i class="fas fa-headphones-alt"></i>
+            Hung Pham Music
+          </span>
+          <div class="top-actions">
+            <button
+              id="btn-timer"
+              class="icon-btn timer-btn"
+              title="Hẹn giờ tắt nhạc"
+              aria-label="Hẹn giờ tắt nhạc"
+            >
+              <i class="fas fa-clock"></i>
+              <span id="timer-badge" class="timer-badge"></span>
+            </button>
+            <button
+              id="btn-shortcuts"
+              class="icon-btn"
+              title="Phím tắt (?)"
+              aria-label="Xem phím tắt"
+            >
+              <i class="fas fa-keyboard"></i>
+            </button>
+            <button
+              id="btn-theme"
+              class="icon-btn"
+              title="Đổi giao diện Sáng / Tối (T)"
+              aria-label="Đổi giao diện sáng tối"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <header>
+          <h4>Đang phát</h4>
+          <h2 id="song-title">Đang tải...</h2>
+          <p id="song-singer" class="current-singer"></p>
+        </header>
+
+        <!-- CD -->
+        <div class="cd">
+          <div id="cd-wave" class="cd-wave" aria-hidden="true"></div>
+          <div
+            class="cd-thumb"
+            style="background-image: url('./assets/img/ui/background.jpg')"
+          >
+            <span class="cd-center"></span>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <input
+            id="progress"
+            class="progress"
+            type="range"
+            value="0"
+            step="0.1"
+            min="0"
+            max="100"
+            aria-label="Tiến độ bài hát"
+          />
+          <div class="time-info">
+            <span id="current-time">00:00</span>
+            <span id="duration-time">00:00</span>
+          </div>
+        </div>
+
+        <!-- Control -->
+        <div class="control">
+          <button class="btn btn-repeat" title="Lặp lại (R)" aria-label="Lặp lại">
+            <i class="fas fa-redo"></i>
+          </button>
+          <button class="btn btn-prev" title="Bài trước (P)" aria-label="Bài trước">
+            <i class="fas fa-step-backward"></i>
+          </button>
+          <button
+            class="btn btn-toggle-play"
+            title="Phát / Tạm dừng (Space)"
+            aria-label="Phát hoặc tạm dừng"
+          >
+            <i class="fas fa-pause icon-pause"></i>
+            <i class="fas fa-play icon-play"></i>
+          </button>
+          <button class="btn btn-next" title="Bài tiếp (N)" aria-label="Bài tiếp">
+            <i class="fas fa-step-forward"></i>
+          </button>
+          <button class="btn btn-random" title="Ngẫu nhiên (S)" aria-label="Phát ngẫu nhiên">
+            <i class="fas fa-random"></i>
+          </button>
+        </div>
+
+        <!-- Volume & Search -->
+        <div class="toolbar">
+          <div class="volume-control">
+            <button
+              id="btn-mute"
+              class="btn-mute"
+              title="Tắt / Bật tiếng (M)"
+              aria-label="Tắt hoặc bật tiếng"
+            >
+              <i class="fas fa-volume-up"></i>
+            </button>
+            <input
+              id="volume"
+              class="volume-slider"
+              type="range"
+              value="100"
+              min="0"
+              max="100"
+              step="1"
+              aria-label="Âm lượng"
+            />
+          </div>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Tìm bài hát..."
+              autocomplete="off"
+              aria-label="Tìm bài hát"
+            />
+            <button
+              id="search-clear"
+              class="search-clear"
+              title="Xóa tìm kiếm"
+              aria-label="Xóa tìm kiếm"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Lọc danh sách phát">
+          <button
+            id="tab-all"
+            class="filter-tab active"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+          >
+            Tất cả (<span id="count-all">0</span>)
+          </button>
+          <button
+            id="tab-fav"
+            class="filter-tab"
+            data-filter="favorites"
+            role="tab"
+            aria-selected="false"
+          >
+            <i class="fas fa-heart"></i> Yêu thích (<span id="count-fav">0</span>)
+          </button>
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+      </div>
+
+      <!-- Playlist -->
+      <div class="playlist"></div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p class="copyright">
+          &copy; <span id="copyright-year">2026</span>
+          <strong>Hung Pham</strong>. All rights reserved.
+        </p>
+        <p class="footer-sub">
+          Made with <i class="fas fa-heart"></i> for music lovers
+        </p>
+      </footer>
+    </div>
+
+    <!-- Scroll to top -->
+    <button
+      id="btn-scroll-top"
+      class="scroll-top-btn"
+      title="Cuộn lên đầu trang"
+      aria-label="Cuộn lên đầu trang"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-labelledby="shortcuts-title">
+        <div class="modal-header">
+          <h3 id="shortcuts-title">Phím tắt điều khiển</h3>
+          <button
+            id="btn-close-modal"
+            class="icon-btn"
+            aria-label="Đóng hộp thoại"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <ul class="shortcuts-list">
+          <li><span>Phát / Tạm dừng</span><kbd>Space</kbd></li>
+          <li><span>Tua lùi / tới 5 giây</span><kbd>←</kbd> / <kbd>→</kbd></li>
+          <li><span>Tăng / Giảm âm lượng</span><kbd>↑</kbd> / <kbd>↓</kbd></li>
+          <li><span>Bài tiếp / Bài trước</span><kbd>N</kbd> / <kbd>P</kbd></li>
+          <li><span>Lặp lại / Ngẫu nhiên</span><kbd>R</kbd> / <kbd>S</kbd></li>
+          <li><span>Tắt / Bật tiếng</span><kbd>M</kbd></li>
+          <li><span>Đổi Sáng / Tối</span><kbd>T</kbd></li>
+          <li><span>Mở bảng phím tắt</span><kbd>?</kbd></li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="./assets/js/songs.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>

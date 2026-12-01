@@ -1,0 +1,17 @@
+{
+  "name": "Hung Pham's Music Website",
+  "short_name": "Hung Pham Music",
+  "description": "Trình phát nhạc trực tuyến của Hung Pham với giao diện hiện đại, hỗ trợ Dark Mode và danh sách yêu thích.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e0e14",
+  "theme_color": "#ec1f55",
+  "icons": [
+    {
+      "src": "./assets/img/ui/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
